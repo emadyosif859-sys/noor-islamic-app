@@ -3,7 +3,7 @@
 تطبيق موبايل (Android & iOS) مبني بـ **Flutter** بدعم كامل للغة العربية (RTL)، وتصميم إسلامي هادئ بالأخضر الزمردي والذهبي مع وضع نهاري وليلي.
 
 ## تحميل نسخة Android (APK)
-[اضغط هنا لتحميل noor-release.apk مباشرة (الإصدار v1.0.0)](https://github.com/emadyosif859-sys/noor-islamic-app/releases/download/v1.0.0/noor-release.apk)
+[اضغط هنا لتحميل noor-release.apk مباشرة (الإصدار v1.0.0)](https://raw.githubusercontent.com/emadyosif859-sys/noor-islamic-app/apk/noor-release.apk)
 
 ## المزايا
 - **مواقيت الصلاة والأذان:** حساب فلكي محلي (بدون إنترنت) مضبوط على طريقة **الهيئة المصرية العامة للمساحة** لـ 18 مدينة ومحافظة مصرية، مع خيار التوقيت الصيفي (+1 ساعة) وعدّاد تنازلي مباشر وتنبيهات الأذان.
