@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noor_app/config/ad_config.dart';
 import 'package:noor_app/data/egypt_cities.dart';
 import 'package:noor_app/data/reciters_data.dart';
 import 'package:noor_app/data/surahs_data.dart';
@@ -95,6 +96,17 @@ void main() {
       final husary = reciterById('husary');
       expect(husary.surahUrl(1), endsWith('/001.mp3'));
       expect(husary.surahUrl(114), endsWith('/114.mp3'));
+    });
+  });
+
+  group('AdConfig', () {
+    test('uses valid AdMob App ID and cooldown defaults', () {
+      expect(
+        AdConfig.androidAppId,
+        matches(RegExp(r'^ca-app-pub-\d{16}~\d{10}$')),
+      );
+      expect(AdConfig.interstitialCooldown.inMinutes, greaterThanOrEqualTo(3));
+      expect(AdConfig.tabSwitchesBeforeInterstitial, greaterThanOrEqualTo(3));
     });
   });
 }

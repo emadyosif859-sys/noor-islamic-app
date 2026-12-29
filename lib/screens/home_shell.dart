@@ -3,9 +3,11 @@ import '../data/egypt_cities.dart';
 import '../data/surahs_data.dart';
 import '../models/prayer_times.dart';
 import '../models/surah.dart';
+import '../services/ad_service.dart';
 import '../services/audio_service.dart';
 import '../services/storage_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/noor_banner_ad.dart';
 import 'adhkar_screen.dart';
 import 'audio_screen.dart';
 import 'prayer_home_screen.dart';
@@ -18,12 +20,14 @@ class HomeShell extends StatefulWidget {
     super.key,
     required this.storage,
     required this.audioService,
+    required this.adService,
     required this.isDarkMode,
     required this.onToggleTheme,
   });
 
   final StorageService storage;
   final AudioService audioService;
+  final AdService adService;
   final bool isDarkMode;
   final VoidCallback onToggleTheme;
 
@@ -98,6 +102,16 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
+  void _onTabSelected(int index) {
+    if (index == _selectedIndex) return;
+    final previous = _selectedIndex;
+    setState(() => _selectedIndex = index);
+    // Keep Quran reading free of interstitial interruptions.
+    if (index != 1 && previous != 1) {
+      widget.adService.registerEligibleActionAndMaybeShow();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final screens = [
@@ -121,7 +135,7 @@ class _HomeShellState extends State<HomeShell> {
           setState(() => _adhanEnabledMap[type] = enabled);
           widget.storage.setAdhanEnabled(type, enabled);
         },
-        onNavigateTab: (index) => setState(() => _selectedIndex = index),
+        onNavigateTab: _onTabSelected,
         onOpenLastRead: _openLastRead,
       ),
       QuranScreen(
@@ -223,11 +237,12 @@ class _HomeShellState extends State<HomeShell> {
               );
             },
           ),
+          if (_selectedIndex != 1) const NoorBannerAd(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        onDestinationSelected: _onTabSelected,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.mosque_outlined),
